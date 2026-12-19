@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"483 valid rows; net sales 699180.00; gross profit 244662.88; margin 34.99%; return rate 8.07%","483 valid rows; net sales 699180.00; gross profit 244662.88; margin 34.99%; return rate 8.07%",PASS,"Independent aggregate reconciliation against cleaned rows; values match within 0.01."
+T02,Missing or empty input,"0 valid rows; no division-by-zero; margin reported N/A","0 valid rows; net sales 0.00; gross profit 0.00; margin N/A",PASS,"Empty dataframe with the same input schema processed; zero rows retained and zero-denominator margin handled as N/A."
+T03,Constraint violation,"A row with quantity <= 0 is excluded; baseline totals unchanged","Injected negative-quantity row excluded; 483 valid rows; net sales 699180.00; gross profit 244662.88",PASS,"Added one synthetic test row (TEST-NEG-QTY, quantity=-2); excluded count increased by 1 and totals matched baseline."
